@@ -1,8 +1,8 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -11,8 +11,8 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class Client {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idClient;
@@ -21,8 +21,9 @@ public class Client {
     private String email;
     private String telephone;
     private String numPermis;
-    private  LocalDate dateInscription;
+    private LocalDate dateInscription;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "client")
-    private List<Reservation>reservations;
+    private List<Reservation> reservations;
 }

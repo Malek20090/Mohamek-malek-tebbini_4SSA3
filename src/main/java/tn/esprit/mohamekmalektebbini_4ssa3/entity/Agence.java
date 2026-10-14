@@ -1,9 +1,8 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -11,8 +10,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
-
 public class Agence {
 
     @Id
@@ -23,10 +20,11 @@ public class Agence {
     private String adresse;
     private String telephone;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private List<Vehicule> vehicules;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private List<Employe> employes;
-
 }

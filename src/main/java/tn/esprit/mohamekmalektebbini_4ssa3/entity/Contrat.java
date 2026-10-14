@@ -1,5 +1,6 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -11,8 +12,8 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class Contrat {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idContrat;
@@ -23,6 +24,7 @@ public class Contrat {
     @OneToOne
     private Reservation reservation;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "contrat")
     private List<Paiement> paiements;
 }
