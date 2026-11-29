@@ -37,4 +37,18 @@ public class AgenceController {
     public List<Agence> getAgences() {
         return agenceService.getAgences();
     }
+
+    // ===================== Atelier Keywords =====================
+
+    // 4
+    @GetMapping("/ville/{ville}")
+    public List<Agence> getAgencesParVille(@PathVariable String ville) {
+        return agenceService.getAgencesParVille(ville);
+    }
+
+    // 7
+    @GetMapping("/nomTerminePar/{chaine}")
+    public List<Agence> getAgencesNomTerminePar(@PathVariable String chaine) {
+        return agenceService.getAgencesNomTerminePar(chaine);
+    }
 }

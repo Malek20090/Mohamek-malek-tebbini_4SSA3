@@ -1,5 +1,7 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.controllers;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.mohamekmalektebbini_4ssa3.entity.Maintenance;
@@ -36,5 +38,15 @@ public class MaintenanceController {
     @GetMapping("/getAll")
     public List<Maintenance> getMaintenances() {
         return maintenanceService.getMaintenances();
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    // 16
+    @GetMapping("/dateFinEntre/{dateDebut}/{dateFin}")
+    public List<Maintenance> getMaintenancesFinEntre(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return maintenanceService.getMaintenancesFinEntre(dateDebut, dateFin);
     }
 }

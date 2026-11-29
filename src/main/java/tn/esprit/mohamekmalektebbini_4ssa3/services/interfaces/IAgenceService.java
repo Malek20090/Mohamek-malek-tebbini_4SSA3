@@ -9,4 +9,8 @@ public interface IAgenceService {
     void deleteAgence(Long id);
     Agence getAgence(Long id);
     List<Agence> getAgences();
+
+    // Atelier Keywords
+    List<Agence> getAgencesParVille(String ville);
+    List<Agence> getAgencesNomTerminePar(String chaine);
 }

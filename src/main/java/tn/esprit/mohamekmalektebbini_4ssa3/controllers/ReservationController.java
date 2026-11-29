@@ -1,5 +1,7 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.controllers;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.mohamekmalektebbini_4ssa3.entity.Reservation;
@@ -36,5 +38,21 @@ public class ReservationController {
     @GetMapping("/getAll")
     public List<Reservation> getReservations() {
         return reservationService.getReservations();
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    // 14 (format de la date : 2026-12-01)
+    @GetMapping("/dateDebutApres/{date}")
+    public List<Reservation> getReservationsDebutApres(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
+    }
+
+    // 15
+    @GetMapping("/dateFinAvant/{date}")
+    public List<Reservation> getReservationsFinAvant(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsFinAvant(date);
     }
 }

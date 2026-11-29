@@ -1,5 +1,6 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.services.impls;
 
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.mohamekmalektebbini_4ssa3.entity.Reservation;
@@ -36,5 +37,17 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> getReservations() {
         return reservationRepository.findAll();
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    @Override
+    public List<Reservation> getReservationsDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> getReservationsFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

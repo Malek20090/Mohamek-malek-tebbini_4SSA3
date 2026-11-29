@@ -1,5 +1,6 @@
 package tn.esprit.mohamekmalektebbini_4ssa3.services.impls;
 
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.mohamekmalektebbini_4ssa3.entity.Maintenance;
@@ -36,5 +37,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> getMaintenances() {
         return maintenanceRepository.findAll();
+    }
+
+    // ===================== Atelier Keywords =====================
+
+    @Override
+    public List<Maintenance> getMaintenancesFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

@@ -37,4 +37,16 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> getAgences() {
         return agenceRepository.findAll();
     }
+
+    // ===================== Atelier Keywords =====================
+
+    @Override
+    public List<Agence> getAgencesParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> getAgencesNomTerminePar(String chaine) {
+        return agenceRepository.findByNomEndingWith(chaine);
+    }
 }
